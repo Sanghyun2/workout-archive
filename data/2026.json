@@ -1,0 +1,45 @@
+{
+  "year": 2026,
+  "review": "올해의 후기를 여기에 적어주세요. (아래 기록은 형식 확인용 샘플입니다 — 실제 기록으로 바꿔주세요.)",
+  "activities": [
+    {
+      "date": "2026-04-05",
+      "sport": "run",
+      "title": "샘플 마라톤 하프",
+      "distance_km": 21.1,
+      "time": "1:58:30",
+      "event": true,
+      "note": "짧은 후기",
+      "link": ""
+    },
+    {
+      "date": "2026-06-14",
+      "sport": "bike",
+      "title": "샘플 그란폰도",
+      "distance_km": 105,
+      "time": "4:12:00",
+      "event": true,
+      "note": "",
+      "link": ""
+    },
+    {
+      "date": "2026-08-22",
+      "sport": "swim",
+      "title": "샘플 오픈워터",
+      "distance_km": 1.5,
+      "time": "0:38:10",
+      "event": true,
+      "note": "",
+      "link": ""
+    }
+  ],
+  "donations": [
+    {
+      "date": "2026-04-05",
+      "org": "샘플 기부처",
+      "amount": 30000,
+      "related": "샘플 마라톤 하프",
+      "receipt": "영수증 번호/메모"
+    }
+  ]
+}

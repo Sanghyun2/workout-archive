@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# 영수증 원본 등 개인 파일은 여기에 두면 커밋되지 않음
+private/

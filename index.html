@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workout Archive</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <h1>Workout Archive</h1>
+    <p class="sub">달리기 · 싸이클 · 수영 연간 기록과 기부 내역</p>
+  </header>
+  <main>
+    <section>
+      <h2>전체 누적</h2>
+      <div id="total" class="cards"></div>
+    </section>
+    <section>
+      <h2>연도별</h2>
+      <div id="years" class="cards"></div>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="assets/js/app.js"></script>
+  <script>WA.renderHome();</script>
+</body>
+</html>

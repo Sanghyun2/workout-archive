@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workout Archive</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <header>
+    <p><a href="./">← 전체 보기</a></p>
+    <h1 id="title">Workout Archive</h1>
+  </header>
+  <main>
+    <section>
+      <h2>후기</h2>
+      <p id="review" class="review"></p>
+    </section>
+    <section>
+      <h2>요약</h2>
+      <div id="summary" class="cards"></div>
+    </section>
+    <section>
+      <h2>기록</h2>
+      <div id="filters" class="filters"></div>
+      <div class="table-wrap"><table id="activities"></table></div>
+    </section>
+    <section>
+      <h2>기부 내역</h2>
+      <div class="table-wrap"><table id="donations"></table></div>
+    </section>
+    <p id="error" class="error" hidden></p>
+  </main>
+  <script src="assets/js/app.js"></script>
+  <script>WA.renderYear();</script>
+</body>
+</html>
