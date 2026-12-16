@@ -12,7 +12,7 @@ Running · Cycling · Swimming 운동 기록과 연간 후기, 그리고 **Donat
 | 🏃 Running | 1km 당 300원 |
 | 🚴 Cycling | 1km 당 100원 |
 | 🏊 Swimming | 1km 당 500원 |
-| 🏋️ Other | 0원 (기록만) |
+| 🏋️ Other | 거리가 기록된 경우 1km 당 300원 (Running 과 동일), 거리 없으면 0원 |
 
 활동마다 `거리(km, 소수 둘째 자리) × 단가` 를 원 단위로 반올림한 뒤 합산합니다. 단가는 `assets/js/app.js` 의 `SPORTS` 에서 바꿀 수 있습니다.
 
@@ -20,7 +20,7 @@ Running · Cycling · Swimming 운동 기록과 연간 후기, 그리고 **Donat
 
 - 홈 `연도별` 탭: 최신 연도부터 연도별 누적 거리·횟수·Donation
 - 홈 `전체 누적` 탭 (`#total`): 모든 연도 합계
-- 연도 상세 `year.html?y=2026`: 후기, 요약, **월별 Donation**, 기록 표 (종목 · 🏅 대회만 필터)
+- 연도 상세 `year.html?y=2026`: 후기, 요약, **월별 기부금**, 기록 표 (종목 · 🏅 대회만 필터). 표 머리글을 누르면 정렬 (기본: 최신순)
 
 ## 구조
 

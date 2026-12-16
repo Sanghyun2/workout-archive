@@ -24,7 +24,7 @@ body {
   font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
   line-height: 1.55;
 }
-header, main { max-width: 960px; margin: 0 auto; padding: 0 20px; }
+header, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
 header { padding-top: 40px; }
 h1 { margin: 0 0 4px; font-size: 28px; }
 h2 { font-size: 18px; margin: 36px 0 12px; }
@@ -73,3 +73,66 @@ main { padding-bottom: 60px; }
 .year-don { color: var(--accent); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
 .year-head .more { margin-left: auto; font-size: 14px; }
 .strong { font-weight: 700; }
+
+/* ---- 정렬 / 제목 생략 ---- */
+section > .sub.small { margin: -4px 0 10px; }
+th.sortable { cursor: pointer; user-select: none; }
+th.sortable:hover { color: var(--fg); }
+td.title { white-space: nowrap; }
+td.title .tag { margin-right: 6px; }
+.clip { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
+td.note { min-width: 140px; }
+
+/* ---- 디자인 선택 바 (미리보기용, 최종 선택 후 제거) ---- */
+.theme-bar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 6px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .15); font-size: 13px;
+}
+.theme-bar span { color: var(--muted); }
+.theme-bar em { font-style: normal; color: var(--muted); min-width: 92px; }
+.theme-bar button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; font: inherit; }
+.theme-bar button.on { background: var(--accent); border-color: var(--accent); color: var(--on, #fff); }
+
+/* ---- 디자인 2: Night Sport — 항상 어두운 화면, 형광 포인트, 큰 숫자 ---- */
+[data-theme="2"] { --bg: #0c0e12; --fg: #eef1f5; --muted: #8b93a1; --card: #161a21; --line: #262c36; --accent: #c6f432; --on: #0c0e12; }
+[data-theme="2"] .card .k, [data-theme="2"] th { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+[data-theme="2"] .card .v { font-size: 28px; letter-spacing: -.02em; }
+[data-theme="2"] .card { border-radius: 4px; border-left: 3px solid var(--line); }
+[data-theme="2"] .card.accent { border-left-color: var(--accent); }
+[data-theme="2"] .tabs a.on, [data-theme="2"] .filters button.on { color: var(--on); }
+[data-theme="2"] table { border-radius: 4px; }
+
+/* ---- 디자인 3: Donation First — 기부금을 가장 크게, 따뜻한 색 ---- */
+[data-theme="3"] { --bg: #fbf7f1; --fg: #2b2320; --muted: #8a7d74; --card: #ffffff; --line: #eee3d6; --accent: #d9485f; }
+[data-theme="3"] .cards .card.accent { order: -1; grid-column: 1 / -1; padding: 22px 24px; background: linear-gradient(135deg, #d9485f, #f08a5d); border: 0; }
+[data-theme="3"] .cards .card.accent .k, [data-theme="3"] .cards .card.accent .m { color: rgba(255, 255, 255, .85); }
+[data-theme="3"] .cards .card.accent .v { color: #fff; font-size: 34px; }
+[data-theme="3"] .year-don { font-size: 22px; }
+[data-theme="3"] .card, [data-theme="3"] table { border-radius: 16px; }
+[data-theme="3"] .card { box-shadow: 0 1px 3px rgba(80, 50, 30, .06); }
+
+/* ---- 디자인 4: Ledger — 장부/신문 느낌, 세리프 제목, 선 위주 ---- */
+[data-theme="4"] { --bg: #fdfcf8; --fg: #1b1b1b; --muted: #6b6b6b; --card: #fdfcf8; --line: #d9d6cc; --accent: #1f3a5f; }
+[data-theme="4"] h1, [data-theme="4"] h2 { font-family: Georgia, "Nanum Myeongjo", "Batang", serif; }
+[data-theme="4"] h1 { font-size: 34px; border-bottom: 3px double var(--fg); padding-bottom: 8px; }
+[data-theme="4"] .card { border: 0; border-top: 2px solid var(--fg); border-radius: 0; padding: 10px 2px; }
+[data-theme="4"] .card .v, [data-theme="4"] .num { font-family: "Consolas", "D2Coding", ui-monospace, monospace; }
+[data-theme="4"] table { border: 0; border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); border-radius: 0; }
+[data-theme="4"] tfoot td { border-top: 3px double var(--fg); }
+[data-theme="4"] .tabs a, [data-theme="4"] .filters button { border-radius: 0; }
+[data-theme="4"] .review { border-radius: 0; border-left: 3px solid var(--accent); border-top: 0; border-right: 0; border-bottom: 0; font-style: italic; }
+
+/* ---- 디자인 5: Compact — 촘촘하게, 한 화면에 많이 ---- */
+[data-theme="5"] header { padding-top: 20px; }
+[data-theme="5"] h1 { font-size: 22px; }
+[data-theme="5"] h2 { font-size: 15px; margin: 22px 0 8px; }
+[data-theme="5"] .cards { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+[data-theme="5"] .card { padding: 10px 12px; border-radius: 8px; }
+[data-theme="5"] .card .v { font-size: 18px; }
+[data-theme="5"] .year-head { margin: 22px 0 8px; }
+[data-theme="5"] .year-head h2 { font-size: 18px; }
+[data-theme="5"] table { font-size: 13px; border-radius: 8px; }
+[data-theme="5"] th, [data-theme="5"] td { padding: 6px 8px; }
+[data-theme="5"] tbody tr:nth-child(even) { background: color-mix(in srgb, var(--line) 35%, transparent); }
+[data-theme="5"] .clip { max-width: 220px; }
