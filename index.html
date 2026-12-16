@@ -9,17 +9,16 @@
 <body>
   <header>
     <h1>Workout Archive</h1>
-    <p class="sub">달리기 · 싸이클 · 수영 연간 기록과 기부 내역</p>
+    <p class="sub">Running · Cycling · Swimming 연간 기록과 Donation</p>
+    <p class="sub small" id="rates"></p>
+    <nav id="tabs" class="tabs">
+      <a href="#years" data-tab="years">연도별</a>
+      <a href="#total" data-tab="total">전체 누적</a>
+    </nav>
   </header>
   <main>
-    <section>
-      <h2>전체 누적</h2>
-      <div id="total" class="cards"></div>
-    </section>
-    <section>
-      <h2>연도별</h2>
-      <div id="years" class="cards"></div>
-    </section>
+    <div id="years"></div>
+    <section id="total" hidden></section>
     <p id="error" class="error" hidden></p>
   </main>
   <script src="assets/js/app.js"></script>

@@ -8,8 +8,9 @@
 </head>
 <body>
   <header>
-    <p><a href="./">← 전체 보기</a></p>
+    <p><a href="./">← 연도별 보기</a></p>
     <h1 id="title">Workout Archive</h1>
+    <p class="sub small" id="rates"></p>
   </header>
   <main>
     <section>
@@ -21,13 +22,13 @@
       <div id="summary" class="cards"></div>
     </section>
     <section>
+      <h2>월별 Donation</h2>
+      <div class="table-wrap"><table id="monthly"></table></div>
+    </section>
+    <section>
       <h2>기록</h2>
       <div id="filters" class="filters"></div>
       <div class="table-wrap"><table id="activities"></table></div>
-    </section>
-    <section>
-      <h2>기부 내역</h2>
-      <div class="table-wrap"><table id="donations"></table></div>
     </section>
     <p id="error" class="error" hidden></p>
   </main>

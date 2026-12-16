@@ -1,7 +1,7 @@
-"""intervals.icu 에서 달리기/사이클/수영 활동을 가져와 data/activities/<연도>.json 으로 저장한다.
+"""intervals.icu 에서 모든 활동(달리기/사이클/수영/기타)을 가져와 data/activities/<연도>.json 으로 저장한다.
 
 사용법:
-    INTERVALS_API_KEY=... python scripts/sync_intervals.py            # 올해 (1월이면 작년 포함)
+    INTERVALS_API_KEY=... python scripts/sync_intervals.py            # years.json 의 연도 전체 + 올해
     INTERVALS_API_KEY=... python scripts/sync_intervals.py --years 2023-2026
 """
 import argparse
@@ -28,10 +28,14 @@ SPORT_MAP = {
 }
 
 
-def parse_years(spec):
+RACE_TAG = "(대회)"
+RACE_FROM_YEAR = 2027  # 2027년부터 이름에 "(대회)" 를 붙인 활동을 대회로 본다
+
+
+def parse_years(spec, listed):
     if not spec:
-        today = dt.date.today()
-        return [today.year - 1, today.year] if today.month == 1 else [today.year]
+        # 기본: 이미 있는 연도 전체 + 올해 (연도당 API 1회라 부담 없음)
+        return sorted({int(y) for y in listed} | {dt.date.today().year})
     years = set()
     for part in spec.replace(" ", "").split(","):
         if "-" in part:
@@ -67,27 +71,26 @@ def fmt_time(sec):
 
 
 def convert(raw):
-    out, skipped_stub, skipped_type = [], 0, 0
+    out, skipped_stub = [], 0
     for a in raw:
-        sport = SPORT_MAP.get(a.get("type"))
-        if not sport:
-            skipped_type += 1
-            continue
+        sport = SPORT_MAP.get(a.get("type"), "other")
         if not a.get("distance") and not a.get("moving_time"):
             skipped_stub += 1  # Strava 경유 활동 등 내용이 비어 있는 항목
             continue
+        date = (a.get("start_date_local") or "")[:10]
+        name = a.get("name") or ""
         out.append({
             "id": str(a["id"]),
-            "date": (a.get("start_date_local") or "")[:10],
+            "date": date,
             "sport": sport,
             "type": a.get("type"),
-            "title": a.get("name") or "",
+            "title": name,
             "distance_km": round((a.get("distance") or 0) / 1000, 2),
             "time": fmt_time(a.get("moving_time")),
-            "event": bool(a.get("race")) or a.get("sub_type") == "RACE",
+            "event": date[:4] >= str(RACE_FROM_YEAR) and RACE_TAG in name,
         })
     out.sort(key=lambda x: (x["date"], x["id"]))
-    return out, skipped_stub, skipped_type
+    return out, skipped_stub
 
 
 def write_json(path, obj):
@@ -107,10 +110,11 @@ def main():
     years_file = DATA / "years.json"
     listed = set(json.loads(years_file.read_text(encoding="utf-8"))) if years_file.exists() else set()
 
-    for year in parse_years(args.years):
+    for year in parse_years(args.years, listed):
         raw = fetch(year, key)
-        acts, stub, other = convert(raw)
-        print(f"{year}: 받음 {len(raw)} / 저장 {len(acts)} / 다른 종목 {other} / 빈 항목(Strava 등) {stub}")
+        acts, stub = convert(raw)
+        counts = {k: sum(1 for a in acts if a["sport"] == k) for k in ("run", "bike", "swim", "other")}
+        print(f"{year}: 받음 {len(raw)} / 저장 {len(acts)} {counts} / 빈 항목(Strava 등) {stub}")
         if raw:
             s = raw[0]
             print(f"  예시 원값: type={s.get('type')} distance={s.get('distance')} moving_time={s.get('moving_time')}")
@@ -119,7 +123,7 @@ def main():
         write_json(DATA / "activities" / f"{year}.json", acts)
         manual = DATA / f"{year}.json"
         if not manual.exists():
-            write_json(manual, {"year": year, "review": "", "notes": {}, "activities": [], "donations": []})
+            write_json(manual, {"year": year, "review": "", "notes": {}, "activities": []})
         listed.add(str(year))
 
     write_json(years_file, sorted(listed))

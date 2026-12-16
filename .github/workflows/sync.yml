@@ -3,10 +3,13 @@ name: Sync intervals.icu
 on:
   schedule:
     - cron: "0 21 * * *" # 매일 06:00 KST
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/sync.yml"]
   workflow_dispatch:
     inputs:
       years:
-        description: "가져올 연도 (예: 2026, 2023-2026). 비우면 올해"
+        description: "가져올 연도 (예: 2026, 2023-2026). 비우면 years.json 의 연도 전체 + 올해"
         required: false
         default: ""
 
