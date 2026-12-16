@@ -19,32 +19,6 @@ const WA = (() => {
   // 활동 1건의 기부금 = 거리(km) × 종목별 단가, 원 단위 반올림
   const donationOf = (a) => Math.round((Number(a.distance_km) || 0) * sportOf(a).rate);
 
-  // ---- 디자인 미리보기 (최종 선택 후 제거 예정) ----
-  const THEMES = { 1: "기부 장부", 2: "영수증", 3: "도장 기록지", 4: "따뜻한 일지", 5: "기부 증서" };
-  function initTheme() {
-    const q = new URLSearchParams(location.search).get("theme");
-    if (THEMES[q]) localStorage.setItem("wa-theme", q);
-    const t = THEMES[localStorage.getItem("wa-theme")] ? localStorage.getItem("wa-theme") : "1";
-    document.documentElement.dataset.theme = t;
-    const bar = document.createElement("div");
-    bar.className = "theme-bar";
-    bar.innerHTML =
-      `<span>디자인</span>` +
-      Object.entries(THEMES)
-        .map(([k, v]) => `<button data-t="${k}" title="${v}" class="${k === t ? "on" : ""}">${k}</button>`)
-        .join("") +
-      `<em>${THEMES[t]}</em>`;
-    bar.addEventListener("click", (e) => {
-      const k = e.target.dataset && e.target.dataset.t;
-      if (!k) return;
-      localStorage.setItem("wa-theme", k);
-      document.documentElement.dataset.theme = k;
-      bar.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.t === k));
-      bar.querySelector("em").textContent = THEMES[k];
-    });
-    document.body.appendChild(bar);
-  }
-
   async function getJSON(path) {
     const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(`${path} 를 불러오지 못했습니다 (${res.status})`);
@@ -134,7 +108,6 @@ const WA = (() => {
   }
 
   async function renderHome() {
-    initTheme();
     try {
       const years = (await getJSON("data/years.json")).map(String).sort().reverse();
       const data = await Promise.all(years.map(loadYear));
@@ -194,7 +167,6 @@ const WA = (() => {
   }
 
   async function renderYear() {
-    initTheme();
     try {
       const y = new URLSearchParams(location.search).get("y");
       if (!/^\d{4}$/.test(y || "")) throw new Error("연도가 지정되지 않았습니다. 예: year.html?y=2026");

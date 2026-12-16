@@ -1,20 +1,15 @@
+/* Workout Archive — "기부 증서" 디자인: 아이보리 + 금색 테두리 + 버건디 */
 :root {
-  --bg: #fafafa;
-  --fg: #1d1d1f;
-  --muted: #6e6e73;
-  --card: #ffffff;
-  --line: #e5e5ea;
-  --accent: #0a7c66;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111113;
-    --fg: #f2f2f4;
-    --muted: #9a9aa0;
-    --card: #1c1c1f;
-    --line: #2c2c30;
-    --accent: #3fc8a8;
-  }
+  --bg: #f7f3ea;
+  --fg: #2a2220;
+  --muted: #857a6c;
+  --card: #fffdf7;
+  --line: #e2d8c3;
+  --accent: #8c1d2c;
+  --gold: #b08d3c;
+  --head: #f1eadb;
+  --serif: Georgia, "Nanum Myeongjo", "Batang", serif;
+  --mono: "Consolas", "D2Coding", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 body {
@@ -25,144 +20,67 @@ body {
   line-height: 1.55;
 }
 header, main { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-header { padding-top: 40px; }
-h1 { margin: 0 0 4px; font-size: 28px; }
+header { padding-top: 40px; text-align: center; }
+main { padding-bottom: 60px; }
+h1, h2 { font-family: var(--serif); }
+h1 { margin: 0 0 8px; font-size: 32px; letter-spacing: .08em; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 10px 0; }
 h2 { font-size: 18px; margin: 36px 0 12px; }
 .sub { color: var(--muted); margin: 0; }
+.small { font-size: 13px; }
+section > .sub.small { margin: -4px 0 10px; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
-
-.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
-.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; color: inherit; }
-.card .k { color: var(--muted); font-size: 14px; }
-.card .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
-.card .m { color: var(--muted); font-size: 13px; }
-.card.accent .v { color: var(--accent); }
-a.card.year:hover { border-color: var(--accent); text-decoration: none; }
-
-.review { white-space: pre-wrap; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 0; }
-
-.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.filters button {
-  border: 1px solid var(--line); background: var(--card); color: var(--fg);
-  border-radius: 999px; padding: 6px 14px; cursor: pointer; font: inherit; font-size: 14px;
-}
-.filters button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; font-size: 14px; }
-th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-th { color: var(--muted); font-weight: 600; }
-td:last-child { white-space: normal; }
-.num { text-align: right; font-variant-numeric: tabular-nums; }
-tfoot td { font-weight: 700; border-bottom: 0; }
-tfoot .num { color: var(--accent); }
-.empty { color: var(--muted); text-align: center; }
-.tag { font-size: 11px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 1px 5px; }
+.strong { font-weight: 700; }
 .error { color: #d33; margin-top: 24px; }
-main { padding-bottom: 60px; }
-.filters button.race { margin-left: auto; }
-.small { font-size: 13px; }
-.tabs { display: flex; gap: 8px; margin-top: 20px; }
-.tabs a { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 6px 16px; font-size: 14px; }
-.tabs a.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+/* ---- 탭 / 필터 ---- */
+.tabs { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.tabs a, .filters button {
+  border: 1px solid var(--line); background: var(--card); color: var(--fg);
+  border-radius: 0; padding: 6px 16px; font: inherit; font-size: 14px; cursor: pointer;
+}
 .tabs a:hover { text-decoration: none; }
+.tabs a.on, .filters button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.filters button.race { margin-left: auto; }
+
+/* ---- 카드: 맨 위 기부금 한 줄, 아래 4개 종목이 한 줄을 꽉 채움 ---- */
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 16px; color: inherit; }
+.card .k { color: var(--muted); font-size: 14px; }
+.card .v { font-family: var(--mono); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .m { color: var(--muted); font-size: 13px; }
+.cards .card.accent {
+  order: -1; grid-column: 1 / -1; text-align: center; padding: 26px;
+  border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -7px;
+}
+.cards .card.accent .v { font-family: var(--serif); font-size: 36px; color: var(--accent); }
+@media (max-width: 640px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---- 연도 블록 ---- */
 .year-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 36px 0 12px; }
 .year-head h2 { margin: 0; font-size: 24px; }
 .year-head h2 a { color: inherit; }
-.year-don { color: var(--accent); font-weight: 700; font-size: 18px; font-variant-numeric: tabular-nums; }
+.year-don { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: 18px; }
 .year-head .more { margin-left: auto; font-size: 14px; }
-.strong { font-weight: 700; }
 
-/* ---- 정렬 / 제목 생략 ---- */
-section > .sub.small { margin: -4px 0 10px; }
+.review { white-space: pre-wrap; background: var(--card); border: 1px solid var(--gold); padding: 16px; margin: 0; text-align: center; font-family: var(--serif); }
+
+/* ---- 표 ---- */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
+th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { background: var(--head); color: var(--muted); font-weight: 600; font-family: var(--serif); }
 th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { color: var(--fg); }
-td.title { white-space: nowrap; }
+td:last-child { white-space: normal; }
+.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--gold); }
+tfoot .num { color: var(--accent); }
+.empty { color: var(--muted); text-align: center; }
 td.title .tag { margin-right: 6px; }
+.tag { font-size: 11px; border: 1px solid var(--accent); color: var(--accent); padding: 1px 5px; }
 .clip { display: inline-block; max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; vertical-align: bottom; }
 td.note { min-width: 140px; }
-
-/* ---- 디자인 선택 바 (미리보기용, 최종 선택 후 제거) ---- */
-.theme-bar {
-  position: fixed; right: 16px; bottom: 16px; z-index: 10; display: flex; align-items: center; gap: 6px;
-  background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, .15); font-size: 13px;
-}
-.theme-bar span { color: var(--muted); }
-.theme-bar em { font-style: normal; color: var(--muted); min-width: 92px; }
-.theme-bar button { width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; font: inherit; }
-.theme-bar button.on { background: var(--accent); border-color: var(--accent); color: var(--on, #fff); }
-
-/* =========================================================
-   디자인 후보 (3번 기부 느낌 × 4번 기록지 느낌)
-   ========================================================= */
-[data-theme] h1, [data-theme] h2, [data-theme] .year-head h2 { font-family: Georgia, "Nanum Myeongjo", "Batang", serif; }
-[data-theme] .card .v, [data-theme] .num, [data-theme] .year-don { font-family: "Consolas", "D2Coding", ui-monospace, monospace; }
-[data-theme] .cards .card.accent { order: -1; grid-column: 1 / -1; }
-
-/* ---- 1. 기부 장부: 기록지 선 + 붉은 기부금 띠 ---- */
-[data-theme="1"] { --bg: #fdfaf4; --fg: #1f1b18; --muted: #7a6f66; --card: #fdfaf4; --line: #ddd3c4; --accent: #c8414f; }
-[data-theme="1"] h1 { font-size: 34px; border-bottom: 3px double var(--fg); padding-bottom: 8px; }
-[data-theme="1"] .card { border: 0; border-top: 2px solid var(--fg); border-radius: 0; padding: 10px 2px; }
-[data-theme="1"] .cards .card.accent { background: var(--accent); border: 0; padding: 18px 24px; }
-[data-theme="1"] .cards .card.accent .v { color: #fff; font-size: 32px; }
-[data-theme="1"] .cards .card.accent .k, [data-theme="1"] .cards .card.accent .m { color: rgba(255,255,255,.85); }
-[data-theme="1"] table { border: 0; border-top: 2px solid var(--fg); border-bottom: 2px solid var(--fg); border-radius: 0; }
-[data-theme="1"] tfoot td { border-top: 3px double var(--fg); }
-[data-theme="1"] .tabs a, [data-theme="1"] .filters button, [data-theme="1"] .review { border-radius: 0; }
-
-/* ---- 2. 영수증: 점선, 고정폭 글꼴, 기부금은 영수증 합계처럼 ---- */
-[data-theme="2"] { --bg: #f1ede5; --fg: #222; --muted: #77716a; --card: #fffdf8; --line: #cfc8bb; --accent: #b8323f; }
-[data-theme="2"] h1 { text-transform: uppercase; letter-spacing: .12em; }
-[data-theme="2"] .card { border: 1px dashed var(--line); border-radius: 2px; }
-[data-theme="2"] .cards .card.accent { text-align: center; border: 2px dashed var(--accent); padding: 20px; }
-[data-theme="2"] .cards .card.accent .k::after { content: "  ·  RECEIPT"; letter-spacing: .1em; }
-[data-theme="2"] .cards .card.accent .v { font-size: 34px; }
-[data-theme="2"] table { border: 1px dashed var(--line); border-radius: 2px; }
-[data-theme="2"] th, [data-theme="2"] td { border-bottom: 1px dashed var(--line); }
-[data-theme="2"] tfoot td { border-top: 2px dashed var(--fg); }
-[data-theme="2"] .tabs a, [data-theme="2"] .filters button, [data-theme="2"] .review { border-radius: 2px; border-style: dashed; }
-[data-theme="2"] .year-block { background: var(--card); border: 1px dashed var(--line); padding: 4px 18px 18px; margin-top: 20px; }
-
-/* ---- 3. 도장 찍힌 기록지: 줄 노트 + 붉은 인주 도장 ---- */
-[data-theme="3"] { --bg: #fbfaf6; --fg: #1c2a3a; --muted: #6a7585; --card: transparent; --line: #c9d2dc; --accent: #c62f3a; }
-[data-theme="3"] body { background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #e6ecf3 31px 32px); }
-[data-theme="3"] .card { border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
-[data-theme="3"] .cards .card.accent {
-  justify-self: start; border: 4px double var(--accent); border-radius: 14px; padding: 10px 26px;
-  transform: rotate(-3deg); margin: 8px 0 8px 6px; background: rgba(198,47,58,.04);
-}
-[data-theme="3"] .cards .card.accent .k, [data-theme="3"] .cards .card.accent .m { color: var(--accent); }
-[data-theme="3"] .cards .card.accent .v { font-size: 30px; }
-[data-theme="3"] .year-don { border: 2px solid var(--accent); border-radius: 6px; padding: 0 10px; transform: rotate(-2deg); display: inline-block; }
-[data-theme="3"] table { background: transparent; border: 0; border-radius: 0; border-top: 2px solid var(--fg); }
-[data-theme="3"] td:first-child, [data-theme="3"] th:first-child { border-right: 1px solid var(--accent); }
-[data-theme="3"] .tabs a, [data-theme="3"] .filters button { border-radius: 4px; }
-[data-theme="3"] .review { background: transparent; border: 0; border-left: 3px solid var(--accent); border-radius: 0; }
-
-/* ---- 4. 따뜻한 일지: 3번 색감 + 4번 선 표 ---- */
-[data-theme="4"] { --bg: #fbf7f1; --fg: #2b2320; --muted: #8a7d74; --card: #ffffff; --line: #eee3d6; --accent: #d9485f; }
-[data-theme="4"] .card { border-radius: 16px; box-shadow: 0 1px 3px rgba(80,50,30,.06); }
-[data-theme="4"] .cards .card.accent { padding: 22px 24px; background: linear-gradient(135deg, #d9485f, #f08a5d); border: 0; }
-[data-theme="4"] .cards .card.accent .v { color: #fff; font-size: 34px; }
-[data-theme="4"] .cards .card.accent .k, [data-theme="4"] .cards .card.accent .m { color: rgba(255,255,255,.85); }
-[data-theme="4"] table { background: transparent; border: 0; border-radius: 0; }
-[data-theme="4"] thead th { border-bottom: 2px solid var(--fg); }
-[data-theme="4"] tfoot td { border-top: 3px double var(--fg); }
-[data-theme="4"] .review { font-family: Georgia, "Nanum Myeongjo", serif; font-style: italic; border: 0; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
-
-/* ---- 5. 기부 증서: 아이보리 + 금색 테두리 + 버건디 ---- */
-[data-theme="5"] { --bg: #f7f3ea; --fg: #2a2220; --muted: #857a6c; --card: #fffdf7; --line: #e2d8c3; --accent: #8c1d2c; --gold: #b08d3c; }
-[data-theme="5"] header { text-align: center; }
-[data-theme="5"] h1 { letter-spacing: .08em; font-size: 32px; border-top: 1px solid var(--gold); border-bottom: 1px solid var(--gold); padding: 10px 0; }
-[data-theme="5"] .tabs { justify-content: center; }
-[data-theme="5"] .card { border-radius: 0; }
-[data-theme="5"] .cards .card.accent { text-align: center; border: 1px solid var(--gold); outline: 1px solid var(--gold); outline-offset: -7px; padding: 26px; }
-[data-theme="5"] .cards .card.accent .v { font-family: Georgia, "Nanum Myeongjo", serif; font-size: 36px; }
-[data-theme="5"] table { border-radius: 0; }
-[data-theme="5"] th { background: #f1eadb; font-family: Georgia, "Nanum Myeongjo", serif; }
-[data-theme="5"] .tabs a, [data-theme="5"] .filters button { border-radius: 0; }
-[data-theme="5"] .tabs a.on, [data-theme="5"] .filters button.on { background: var(--accent); border-color: var(--accent); }
-[data-theme="5"] .review { border-radius: 0; border-color: var(--gold); text-align: center; font-family: Georgia, "Nanum Myeongjo", serif; }
-[data-theme="3"] .theme-bar { background: #fff; }

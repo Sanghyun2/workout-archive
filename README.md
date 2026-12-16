@@ -67,6 +67,8 @@ Strava 를 거쳐 들어온 활동은 Strava 약관 때문에 API 로 내용을 
 
 ## 로컬에서 보기
 
+CSS·JS 를 고치면 `index.html`, `year.html` 의 `?v=` 숫자를 바꿔주세요 (브라우저 캐시 때문에 예전 파일이 보이는 것 방지).
+
 JSON 을 `fetch` 하므로 파일을 직접 열면(file://) 동작하지 않습니다. `python -m http.server 8000` 또는 VS Code Live Server 를 사용하세요.
 
 ## ⚠️ 공개 범위
