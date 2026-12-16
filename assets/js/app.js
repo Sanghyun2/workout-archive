@@ -20,7 +20,7 @@ const WA = (() => {
   const donationOf = (a) => Math.round((Number(a.distance_km) || 0) * sportOf(a).rate);
 
   // ---- 디자인 미리보기 (최종 선택 후 제거 예정) ----
-  const THEMES = { 1: "Clean", 2: "Night Sport", 3: "Donation First", 4: "Ledger", 5: "Compact" };
+  const THEMES = { 1: "기부 장부", 2: "영수증", 3: "도장 기록지", 4: "따뜻한 일지", 5: "기부 증서" };
   function initTheme() {
     const q = new URLSearchParams(location.search).get("theme");
     if (THEMES[q]) localStorage.setItem("wa-theme", q);
