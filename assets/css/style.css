@@ -9,7 +9,6 @@
   --gold: #b08d3c;
   --head: #f1eadb;
   --serif: Georgia, "Nanum Myeongjo", "Batang", serif;
-  --mono: "Consolas", "D2Coding", ui-monospace, monospace;
 }
 * { box-sizing: border-box; }
 body {
@@ -48,7 +47,7 @@ a:hover { text-decoration: underline; }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 0; padding: 16px; color: inherit; }
 .card .k { color: var(--muted); font-size: 14px; }
-.card .v { font-family: var(--mono); font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.card .v { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .card .m { color: var(--muted); font-size: 13px; }
 .cards .card.accent {
   order: -1; grid-column: 1 / -1; text-align: center; padding: 26px;
@@ -63,20 +62,20 @@ a:hover { text-decoration: underline; }
 .year-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 36px 0 12px; }
 .year-head h2 { margin: 0; font-size: 24px; }
 .year-head h2 a { color: inherit; }
-.year-don { font-family: var(--mono); color: var(--accent); font-weight: 700; font-size: 18px; }
+.year-don { font-variant-numeric: tabular-nums; color: var(--accent); font-weight: 700; font-size: 18px; }
 .year-head .more { margin-left: auto; font-size: 14px; }
 
-.review { white-space: pre-wrap; background: var(--card); border: 1px solid var(--gold); padding: 16px; margin: 0; text-align: center; font-family: var(--serif); }
+.review { white-space: pre-wrap; background: var(--card); border: 1px solid var(--gold); padding: 16px; margin: 0; text-align: center; }
 
 /* ---- 표 ---- */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); font-size: 14px; }
 th, td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
-th { background: var(--head); color: var(--muted); font-weight: 600; font-family: var(--serif); }
+th { background: var(--head); color: var(--muted); font-weight: 600; }
 th.sortable { cursor: pointer; user-select: none; }
 th.sortable:hover { color: var(--fg); }
 td:last-child { white-space: normal; }
-.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
 tfoot td { font-weight: 700; border-bottom: 0; border-top: 2px solid var(--gold); }
 tfoot .num { color: var(--accent); }
 .empty { color: var(--muted); text-align: center; }
