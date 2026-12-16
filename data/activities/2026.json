@@ -40,6 +40,16 @@
     "event": false
   },
   {
+    "id": "i195665228",
+    "date": "2026-01-09",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 1.92,
+    "time": "0:22:03",
+    "event": false
+  },
+  {
     "id": "i195665492",
     "date": "2026-01-12",
     "sport": "bike",
@@ -67,6 +77,16 @@
     "title": "Zwift - Turf N Surf in Makuri Islands",
     "distance_km": 27.68,
     "time": "0:49:08",
+    "event": false
+  },
+  {
+    "id": "i195665221",
+    "date": "2026-01-17",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 7.78,
+    "time": "1:27:36",
     "event": false
   },
   {
@@ -100,6 +120,16 @@
     "event": false
   },
   {
+    "id": "i195665188",
+    "date": "2026-01-30",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 5.46,
+    "time": "1:01:03",
+    "event": false
+  },
+  {
     "id": "i195665438",
     "date": "2026-02-01",
     "sport": "bike",
@@ -127,6 +157,16 @@
     "title": "기초체력 양성",
     "distance_km": 6.19,
     "time": "0:32:57",
+    "event": false
+  },
+  {
+    "id": "i195665168",
+    "date": "2026-02-07",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 5.92,
+    "time": "1:10:36",
     "event": false
   },
   {
@@ -400,6 +440,16 @@
     "event": false
   },
   {
+    "id": "i195667007",
+    "date": "2026-04-11",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 7.29,
+    "time": "1:28:46",
+    "event": false
+  },
+  {
     "id": "i195666990",
     "date": "2026-04-12",
     "sport": "run",
@@ -540,6 +590,16 @@
     "event": false
   },
   {
+    "id": "i195667157",
+    "date": "2026-05-10",
+    "sport": "other",
+    "type": "Transition",
+    "title": "멀티스포츠",
+    "distance_km": 0.41,
+    "time": "0:02:40",
+    "event": false
+  },
+  {
     "id": "i195667162",
     "date": "2026-05-10",
     "sport": "bike",
@@ -547,6 +607,16 @@
     "title": "멀티스포츠",
     "distance_km": 39.28,
     "time": "1:11:24",
+    "event": false
+  },
+  {
+    "id": "i195667165",
+    "date": "2026-05-10",
+    "sport": "other",
+    "type": "Transition",
+    "title": "멀티스포츠",
+    "distance_km": 0.08,
+    "time": "0:03:17",
     "event": false
   },
   {
@@ -567,6 +637,16 @@
     "title": "기초체력 양성",
     "distance_km": 6.34,
     "time": "0:34:45",
+    "event": false
+  },
+  {
+    "id": "i195666797",
+    "date": "2026-05-16",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 5.42,
+    "time": "1:01:21",
     "event": false
   },
   {
@@ -677,6 +757,16 @@
     "title": "기초체력 양성",
     "distance_km": 7.41,
     "time": "0:38:26",
+    "event": false
+  },
+  {
+    "id": "i195666640",
+    "date": "2026-06-27",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 5.66,
+    "time": "1:09:13",
     "event": false
   },
   {
@@ -797,6 +887,16 @@
     "title": "Zwift - Tanja Erath - FTP Booster ",
     "distance_km": 22.31,
     "time": "0:45:01",
+    "event": false
+  },
+  {
+    "id": "i195665593",
+    "date": "2026-08-01",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 4.32,
+    "time": "0:56:20",
     "event": false
   },
   {
@@ -1090,6 +1190,16 @@
     "event": false
   },
   {
+    "id": "i204166600",
+    "date": "2026-11-01",
+    "sport": "other",
+    "type": "Workout",
+    "title": "멀티스포츠",
+    "distance_km": 0.0,
+    "time": "0:06:38",
+    "event": false
+  },
+  {
     "id": "i204166602",
     "date": "2026-11-01",
     "sport": "run",
@@ -1097,6 +1207,16 @@
     "title": "멀티스포츠",
     "distance_km": 0.32,
     "time": "0:01:41",
+    "event": false
+  },
+  {
+    "id": "i204166605",
+    "date": "2026-11-01",
+    "sport": "other",
+    "type": "Workout",
+    "title": "멀티스포츠",
+    "distance_km": 0.0,
+    "time": "0:07:18",
     "event": false
   },
   {
@@ -1227,6 +1347,16 @@
     "title": "러닝",
     "distance_km": 6.51,
     "time": "0:37:00",
+    "event": false
+  },
+  {
+    "id": "i221498255",
+    "date": "2026-12-12",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 8.36,
+    "time": "1:29:51",
     "event": false
   }
 ]

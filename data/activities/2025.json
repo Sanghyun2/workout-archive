@@ -40,6 +40,16 @@
     "event": false
   },
   {
+    "id": "i195666469",
+    "date": "2025-11-01",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 6.69,
+    "time": "1:29:19",
+    "event": false
+  },
+  {
     "id": "i195666441",
     "date": "2025-11-03",
     "sport": "run",
@@ -160,6 +170,16 @@
     "event": false
   },
   {
+    "id": "i195666280",
+    "date": "2025-11-24",
+    "sport": "other",
+    "type": "Yoga",
+    "title": "요가",
+    "distance_km": 0.0,
+    "time": "0:50:50",
+    "event": false
+  },
+  {
     "id": "i195666267",
     "date": "2025-11-26",
     "sport": "run",
@@ -230,6 +250,16 @@
     "event": false
   },
   {
+    "id": "i195666162",
+    "date": "2025-12-06",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 3.18,
+    "time": "0:50:11",
+    "event": false
+  },
+  {
     "id": "i195666146",
     "date": "2025-12-08",
     "sport": "run",
@@ -277,6 +307,16 @@
     "title": "러닝",
     "distance_km": 6.33,
     "time": "0:30:41",
+    "event": false
+  },
+  {
+    "id": "i195666065",
+    "date": "2025-12-20",
+    "sport": "other",
+    "type": "Soccer",
+    "title": "축구",
+    "distance_km": 7.35,
+    "time": "1:31:23",
     "event": false
   },
   {
