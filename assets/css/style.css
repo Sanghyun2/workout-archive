@@ -61,3 +61,4 @@ tfoot .num { color: var(--accent); }
 .tag { font-size: 11px; border: 1px solid var(--accent); color: var(--accent); border-radius: 4px; padding: 1px 5px; }
 .error { color: #d33; margin-top: 24px; }
 main { padding-bottom: 60px; }
+.filters button.race { margin-left: auto; }

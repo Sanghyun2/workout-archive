@@ -17,6 +17,23 @@ const WA = (() => {
     return res.json();
   }
 
+  // 수동 파일(data/<y>.json) + 자동 동기화 파일(data/activities/<y>.json)을 합친다.
+  async function loadYear(y) {
+    const manual = await getJSON(`data/${y}.json`);
+    let synced = [];
+    try {
+      synced = await getJSON(`data/activities/${y}.json`);
+    } catch (e) {
+      // 아직 동기화 전인 연도
+    }
+    const notes = manual.notes || {};
+    const activities = [
+      ...synced.map((a) => ({ ...a, ...(notes[a.id] || {}) })),
+      ...(manual.activities || []),
+    ];
+    return { ...manual, activities };
+  }
+
   function summarize(list) {
     const s = { donation: 0, count: 0 };
     for (const k in SPORTS) s[k] = { count: 0, km: 0 };
@@ -49,7 +66,7 @@ const WA = (() => {
   async function renderHome() {
     try {
       const years = (await getJSON("data/years.json")).map(String).sort().reverse();
-      const data = await Promise.all(years.map((y) => getJSON(`data/${y}.json`)));
+      const data = await Promise.all(years.map(loadYear));
       document.getElementById("total").innerHTML = cardsHTML(summarize(data));
       document.getElementById("years").innerHTML = data
         .map((d, i) => {
@@ -67,7 +84,7 @@ const WA = (() => {
     try {
       const y = new URLSearchParams(location.search).get("y");
       if (!/^\d{4}$/.test(y || "")) throw new Error("연도가 지정되지 않았습니다. 예: year.html?y=2026");
-      const d = await getJSON(`data/${y}.json`);
+      const d = await loadYear(y);
       document.title = `${y} · Workout Archive`;
       document.getElementById("title").textContent = `${y}년 기록`;
       document.getElementById("review").textContent = d.review || "(후기 없음)";
@@ -76,11 +93,16 @@ const WA = (() => {
       const acts = [...(d.activities || [])].sort((a, b) => a.date.localeCompare(b.date));
       const filters = document.getElementById("filters");
       const opts = [["all", "전체"], ...Object.entries(SPORTS).map(([k, v]) => [k, `${v.icon} ${v.label}`])];
-      filters.innerHTML = opts.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("");
+      filters.innerHTML =
+        opts.map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("") +
+        `<button data-race="1" class="race">🏅 대회만</button>`;
 
-      const draw = (k) => {
-        filters.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.k === k));
-        const rows = acts.filter((a) => k === "all" || a.sport === k);
+      let sport = "all";
+      let raceOnly = false;
+      const draw = () => {
+        filters.querySelectorAll("button[data-k]").forEach((b) => b.classList.toggle("on", b.dataset.k === sport));
+        filters.querySelector("button[data-race]").classList.toggle("on", raceOnly);
+        const rows = acts.filter((a) => (sport === "all" || a.sport === sport) && (!raceOnly || a.event));
         document.getElementById("activities").innerHTML =
           `<thead><tr><th>날짜</th><th>종목</th><th>제목</th><th class="num">거리</th><th class="num">기록</th><th>메모</th></tr></thead><tbody>` +
           (rows.length
@@ -94,8 +116,14 @@ const WA = (() => {
             : `<tr><td colspan="6" class="empty">기록 없음</td></tr>`) +
           `</tbody>`;
       };
-      filters.addEventListener("click", (e) => e.target.dataset.k && draw(e.target.dataset.k));
-      draw("all");
+      filters.addEventListener("click", (e) => {
+        const b = e.target.closest("button");
+        if (!b) return;
+        if (b.dataset.race) raceOnly = !raceOnly;
+        else sport = b.dataset.k;
+        draw();
+      });
+      draw();
 
       const dons = [...(d.donations || [])].sort((a, b) => a.date.localeCompare(b.date));
       const total = dons.reduce((t, x) => t + (Number(x.amount) || 0), 0);
