@@ -1378,5 +1378,15 @@
     "distance_km": 8.82,
     "time": "0:48:45",
     "event": false
+  },
+  {
+    "id": "i225123412",
+    "date": "2026-12-20",
+    "sport": "run",
+    "type": "Run",
+    "title": "러닝",
+    "distance_km": 5.27,
+    "time": "0:29:46",
+    "event": false
   }
 ]
