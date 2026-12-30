@@ -1388,5 +1388,15 @@
     "distance_km": 5.27,
     "time": "0:29:46",
     "event": false
+  },
+  {
+    "id": "i229379467",
+    "date": "2026-12-29",
+    "sport": "run",
+    "type": "Run",
+    "title": "기초체력 양성",
+    "distance_km": 7.47,
+    "time": "0:41:28",
+    "event": false
   }
 ]
